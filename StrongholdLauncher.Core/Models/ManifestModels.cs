@@ -457,9 +457,6 @@ public sealed class HardwareProfile
 
 public sealed class LauncherSettings
 {
-    public string ServerBaseUrl { get; set; } = "https://updater.alcatrack.ir";
-    public bool UseLocalServerInDebug { get; set; } = false;
-    public string LocalServerBaseUrl { get; set; } = "http://localhost:10507";
 
     /// <summary>
     /// When true (default), the launcher runs fully offline: no HTTP/DNS communication with any
@@ -470,19 +467,9 @@ public sealed class LauncherSettings
     public string GameInstallDir { get; set; } = string.Empty;
     public string InstalledGameVersion { get; set; } = string.Empty;
     /// <summary>True after the user changes GameInstallDir until files in the new folder are verified.</summary>
-    public bool NeedsGameVerify { get; set; } = false;
-    public int MaxConcurrentDownloads { get; set; } = 8;
-    public long BandwidthLimitBytesPerSec { get; set; } = 0; // 0 = unlimited
     public CpuTier SelectedCpuTier { get; set; } = CpuTier.Auto;
-    public bool AutoBuildCachesAfterUpdate { get; set; } = true;
-    public bool AllowInsecureLocalhostDev { get; set; } = false;
-    public bool RequireManifestSignature { get; set; } = true;
-    public string ManifestPublicKeyBase64 { get; set; } = "7puNcV0hVMi/LRbr5+J1QBT6IQsRJyOmrjJ6q3hGFgk=";
     /// <summary>When false (default), the launcher automatically keeps relay settings synced from the server's content.json.</summary>
-    public bool UseCustomRelayOverride { get; set; } = false;
-    public MultiplayerConfigDto? CachedRemoteRelay { get; set; }
     /// <summary>When true, local host matches are automatically recorded into &lt;gameDir&gt;\Replays\ for testing.</summary>
-    public bool RecordLocalForTest { get; set; } = false;
 
     /// <summary>Selected graphics preset (Auto detects based on hardware; user choice is never overwritten).</summary>
     public GraphicsPresetId SelectedGraphicsPreset { get; set; } = GraphicsPresetId.Auto;
@@ -505,7 +492,6 @@ public sealed class LauncherSettings
     public bool ForceSafeShadowsOff { get; set; } = false;
 
     /// <summary>IDs of server announcements already read by this user (drives the unread badge).</summary>
-    public List<long> ReadAnnouncementIds { get; set; } = [];
 }
 
 // --- Announcements / News DTOs ---
