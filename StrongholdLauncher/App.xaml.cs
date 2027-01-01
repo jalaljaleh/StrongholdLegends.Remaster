@@ -3,11 +3,15 @@ using System.Windows;
 using System.Windows.Threading;
 using StrongholdLauncher.Services;
 
+// Explicit aliases: both WPF and WinForms are referenced in this project, and these
+// type names exist in both frameworks.
+using Application = System.Windows.Application;
+using MessageBox = System.Windows.MessageBox;
+
 namespace StrongholdLauncher;
 
 public partial class App : Application
 {
-    public static string? PreviewOutputDir { get; private set; }
     private int _handlingDispatcherCrash;
 
     protected override void OnStartup(StartupEventArgs e)
@@ -15,15 +19,7 @@ public partial class App : Application
         // Ensure TLS 1.2+ on older Windows 7 SP1 environments
         ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12 | SecurityProtocolType.Tls13;
 
-#if DEBUG
-        for (int i = 0; i < e.Args.Length - 1; i++)
-        {
-            if (e.Args[i].Equals("--render-previews", StringComparison.OrdinalIgnoreCase))
-                PreviewOutputDir = e.Args[i + 1];
-        }
-#endif
-
-        TelemetryService.Instance.Initialize(uploadEnabled: PreviewOutputDir == null);
+        TelemetryService.Instance.Initialize();
         HookGlobalExceptionHandlers();
 
         base.OnStartup(e);
@@ -55,12 +51,10 @@ public partial class App : Application
                 logBundle: TelemetryService.BuildLauncherLogBundle(includeDownloadLog: true),
                 blockBrieflyOnFatal: true);
 
-            if (PreviewOutputDir == null)
-            {
-                var shortId = string.IsNullOrEmpty(reportId) ? "—" : reportId[..Math.Min(10, reportId.Length)];
-                var result = MessageBox.Show(
+            var shortId = string.IsNullOrEmpty(reportId) ? "—" : reportId[..Math.Min(10, reportId.Length)];
+            var result = MessageBox.Show(
                     $"یک خطای غیرمنتظره در لانچر رخ داد.\n\n" +
-                    $"گزارش فنی خطا با شناسه زیر در فایل لاگ ذخیره شد و به‌صورت خودکار برای پشتیبانی ارسال می‌شود:\n" +
+                    $"گزارش فنی خطا با شناسه زیر در فایل لاگ محلی لانچر ذخیره شد:\n" +
                     $"کد پیگیری: {shortId}\n\n" +
                     $"آیا می‌خواهید لانچر بسته شود؟ (پیشنهاد می‌شود «بله» را بزنید تا لانچر در وضعیت سالم دوباره اجرا شود.)",
                     "خطای غیرمنتظره — Stronghold Legends Launcher",
